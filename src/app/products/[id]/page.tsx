@@ -1,3 +1,4 @@
+import Link from "next/link";
 import DesignerCard from "@/components/product-detail/designerCard";
 
 export default function ProductDetailPage() {
@@ -11,7 +12,7 @@ export default function ProductDetailPage() {
       <section className="p-8 text-[#222222]">
         <div className="flex justify-between px-4 text-xs">
           <h2>M</h2>
-          <a>VIEW SIZE GUIDE</a>
+          <Link href="/size-guide">VIEW SIZE GUIDE</Link>
         </div>
 
         <hr className="my-2 border-1 border-[#999999]" />
@@ -20,7 +21,7 @@ export default function ProductDetailPage() {
           {/* Designers Title */}
           <div className="flex justify-between text-sm">
             <h2 className="font-bold">DESIGNERS</h2>
-            <a>VIEW THE COLLECTION</a>
+            <Link href="/collections">VIEW THE COLLECTION</Link>
           </div>
 
           {/* Designers Card */}
