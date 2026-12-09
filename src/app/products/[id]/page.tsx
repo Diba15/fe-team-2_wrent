@@ -12,11 +12,6 @@ export default function ProductDetailPage() {
       {/* TODO 3 (Robby): Implement Product Detail Section include Designers card, Fabric, Fit, and Size Guide. */}
       <section className="p-8 text-[#222222]">
         {/* Designer Section */}
-        <div className="flex justify-between px-4 text-xs">
-          <p>M</p>
-          <Link href="/size-guide">VIEW SIZE GUIDE</Link>
-        </div>
-
         <hr className="mt-2 border-1 border-[#999999]" />
 
         <div>
