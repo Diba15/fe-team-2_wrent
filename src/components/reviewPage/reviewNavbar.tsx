@@ -3,7 +3,7 @@ import { ChevronLeft } from "lucide-react";
 
 export default function ReviewNavbar() {
   return (
-    <nav className="relative py-10 shadow-[0_5px_10px_rgba(0,0,0,0.2)]">
+    <nav className="relative py-6 shadow-[0_3px_10px_rgba(0,0,0,0.2)]">
       <Link
         href="/products/1"
         className="absolute left-8"
