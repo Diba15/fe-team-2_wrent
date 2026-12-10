@@ -1,7 +1,7 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { getReviews } from "@/services/reviewService";
+import { getReviews } from "@/utils/reviewHelper";
 
 export function useReviews() {
     return useInfiniteQuery({

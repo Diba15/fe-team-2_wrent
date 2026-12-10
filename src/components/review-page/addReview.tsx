@@ -78,7 +78,7 @@ export default function AddReview() {
                   placeholder="Share your experience with this product..."
                   rows={5}
                   className="w-full resize-none rounded-md border 
-                 border-[#999999]/50 p-3 text-sm 
+                 border-neutral-300 p-3 text-sm 
                  outline-none focus:border-[#C9A844] 
                  transition-colors duration-200"
                 />
