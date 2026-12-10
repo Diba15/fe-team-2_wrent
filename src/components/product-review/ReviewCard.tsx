@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { StarRating } from "./StarRating";
 import type { Review } from "./type";
 
@@ -9,7 +10,7 @@ const TEXT_LIMIT = 160;
 function Avatar({ name, url }: { name: string; url?: string }) {
   if (url) {
     return (
-      <img className="h-9 w-9 shrink-0 rounded-full object-cover" src={url} alt={name} />
+      <Image className="h-9 w-9 shrink-0 rounded-full object-cover" src={url} alt={name} />
     );
   }
   return (
