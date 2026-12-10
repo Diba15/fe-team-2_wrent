@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+"use client";
+
+import { useState } from "react";
 import { StarRating } from "./StarRating";
-import type { Review } from "./types";
+import type { Review } from "./type";
 
 const TEXT_LIMIT = 160;
 

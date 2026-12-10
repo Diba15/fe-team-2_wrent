@@ -1,9 +1,8 @@
-import React from "react";
 import { SectionHeader } from "./SectionHeader";
 import { StarRating } from "./StarRating";
 import { FitBreakdown } from "./FitBreakdown";
 import { ReviewCard } from "./ReviewCard";
-import type { FitStat, Review } from "./types";
+import type { FitStat, Review } from "./type";
 
 interface ReviewsSectionProps {
   reviews: Review[];
