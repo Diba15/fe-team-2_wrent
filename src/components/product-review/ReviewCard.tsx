@@ -96,9 +96,9 @@ export function ReviewCard({ review, onToggleLike }: ReviewCardProps) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="cursor-pointer py-2 text-[13px] font-semibold text-[#2e6b4a]"
+          className="block ml-auto cursor-pointer py-2 text-[13px] font-semibold text-[#2e6b4a]"
         >
-          {expanded ? "Tampilkan lebih sedikit" : "Baca selengkapnya"}
+          {expanded ? "Show Less" : "Read More"}
         </button>
       )}
     </article>

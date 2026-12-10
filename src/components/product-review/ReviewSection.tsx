@@ -13,10 +13,15 @@ interface ReviewsSectionProps {
 }
 
 function buildFitStats(reviews: Review[]): FitStat[] {
-  const count = (fit: Review["fit"]) => reviews.filter((r) => r.fit === fit).length;
+  const count = (fit: Review["fit"]) =>
+    reviews.filter((r) => r.fit === fit).length;
   return [
     { key: "small", label: "Small", count: count("small") },
-    { key: "true_to_size", label: "True to Size", count: count("true_to_size") },
+    {
+      key: "true_to_size",
+      label: "True to Size",
+      count: count("true_to_size"),
+    },
     { key: "large", label: "Large", count: count("large") },
   ];
 }
@@ -48,7 +53,9 @@ export function ReviewsSection({
       />
 
       {reviews.length === 0 ? (
-        <p className="text-sm text-[#6b6b6b]">Belum ada ulasan untuk produk ini.</p>
+        <p className="text-sm text-[#6b6b6b]">
+          Belum ada ulasan untuk produk ini.
+        </p>
       ) : (
         <>
           <div className="mb-3 flex items-center gap-2">
@@ -61,9 +68,16 @@ export function ReviewsSection({
           <hr className="my-4 border-0 border-t border-[#e2e2e2]" />
 
           <div className="divide-y divide-[#e2e2e2]">
-            {reviews.slice(0, previewCount).map((review) => (
-              <ReviewCard key={review.id} review={review} onToggleLike={onToggleLike} />
-            ))}
+            {[...reviews]
+              .sort((a, b) => b.rating - a.rating)
+              .slice(0, previewCount)
+              .map((review) => (
+                <ReviewCard
+                  key={review.id}
+                  review={review}
+                  onToggleLike={onToggleLike}
+                />
+              ))}
           </div>
         </>
       )}

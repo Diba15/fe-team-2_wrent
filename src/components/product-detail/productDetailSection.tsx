@@ -40,8 +40,7 @@ export default function ProductDetailSection() {
         {/* Size Guide */}
         <SizeGuideCard />
       </div>
-
-      <hr className="mt-2 border-1 border-[#999999]" />
+      
     </section>
   );
 }

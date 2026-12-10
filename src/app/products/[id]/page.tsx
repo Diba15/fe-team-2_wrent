@@ -1,4 +1,5 @@
 import ProductDetailSection from "@/components/product-detail/productDetailSection";
+import { dummyReviews } from "@/data/dummyReviews";
 import { ReviewsSection } from "@/components/product-review/ReviewSection";
 
 export default function ProductDetailPage() {
@@ -12,7 +13,11 @@ export default function ProductDetailPage() {
       <ProductDetailSection />
 
       {/* TODO 4 (Kiki): Review Section include stars components, Review categories with percentage, and review card(stars, measure size, height, helpful button, and date post). */}
-      <ReviewsSection reviews={[]} totalReviews={7} />
+      <ReviewsSection
+        reviews={dummyReviews}
+        totalReviews={dummyReviews.length}
+        previewCount={3}
+      />
       
     </main>
   );

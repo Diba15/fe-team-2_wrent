@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function SizeGuideCard() {
   return (
-    <div className="text-sm mt-2 mb-4">
+    <div className="text-sm mt-4">
       <div className="flex justify-between">
         <h3 className="font-bold">SIZE GUIDE</h3>
         <Link href="/size-guide" className="text-xs font-semibold">VIEW SIZE GUIDE</Link>
