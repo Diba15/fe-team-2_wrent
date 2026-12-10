@@ -6,7 +6,7 @@ export default function ProductDetailSection() {
   return (
     <section className="p-8 text-[#222222]">
       {/* Designer Section */}
-      <hr className="mt-2 border-1 border-[#999999]" />
+      <hr className="mt-2 border border-[#999999]" />
 
       <div>
         {/* Designers Title */}
@@ -19,7 +19,7 @@ export default function ProductDetailSection() {
         <DesignerCard />
       </div>
 
-      <hr className="mt-2 border-1 border-[#999999]" />
+      <hr className="mt-2 border border-[#999999]" />
 
       {/* Product Detail Section */}
       <h2 className="font-bold text-sm mt-2">PRODUCT DETAIL</h2>

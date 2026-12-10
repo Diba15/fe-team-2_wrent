@@ -2,6 +2,7 @@ interface StarRatingProps {
   rating: number;
   max?: number;
   size?: number;
+  onChangeRating?: (rating: number) => void;
 }
 
 function Star({ filled, size }: { filled: boolean; size: number }) {
@@ -18,16 +19,28 @@ function Star({ filled, size }: { filled: boolean; size: number }) {
   );
 }
 
-export function StarRating({ rating, max = 5, size = 18 }: StarRatingProps) {
+export function StarRating({ rating, max = 5, size = 18, onChangeRating }: StarRatingProps) {
   const rounded = Math.round(rating);
   return (
     <div
       className="inline-flex gap-0.5"
-      role="img"
+      role={onChangeRating ? "group" : "img"}
       aria-label={`Rating ${rating.toFixed(1)} dari ${max}`}
     >
-      {Array.from({ length: max }, (_, i) => (
-        <Star key={i} filled={i < rounded} size={size} />
+      {Array.from({ length: max }, (_, i) => 
+        onChangeRating ? (
+          <button
+            key={i}
+            type="button"
+            className="cursor-pointer"
+            onClick={() => onChangeRating(i + 1)}
+            aria-label={`Rate ${i + 1} out of ${max}`}
+            aria-pressed={rating === i + 1}
+          >
+             <Star filled={i < rounded} size={size} /> 
+          </button>
+        ) : (
+          <Star key={i} filled={i < rounded} size={size} />
       ))}
     </div>
   );

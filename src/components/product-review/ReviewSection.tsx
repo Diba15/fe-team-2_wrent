@@ -1,3 +1,6 @@
+"use client";
+
+import { useRouter, useParams } from "next/navigation";
 import { SectionHeader } from "./SectionHeader";
 import { StarRating } from "./StarRating";
 import { FitBreakdown } from "./FitBreakdown";
@@ -8,7 +11,6 @@ interface ReviewsSectionProps {
   reviews: Review[];
   totalReviews?: number;
   previewCount?: number;
-  onViewMore?: () => void;
   onToggleLike?: (id: string, liked: boolean) => void;
 }
 
@@ -30,7 +32,6 @@ export function ReviewsSection({
   reviews,
   totalReviews,
   previewCount = 1,
-  onViewMore,
   onToggleLike,
 }: ReviewsSectionProps) {
   const total = totalReviews ?? reviews.length;
@@ -38,6 +39,13 @@ export function ReviewsSection({
     reviews.length === 0
       ? 0
       : reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
+
+  const router = useRouter();
+  const { id } = useParams<{ id: string }>();
+
+  function handleViewMore() {
+    router.push(`/products/${id}/reviews`);
+  }
 
   return (
     <section
@@ -49,7 +57,7 @@ export function ReviewsSection({
         title="Reviews"
         count={total}
         actionLabel={total > previewCount ? "View More >" : undefined}
-        onActionClick={onViewMore}
+        onActionClick={handleViewMore}
       />
 
       {reviews.length === 0 ? (
@@ -69,7 +77,7 @@ export function ReviewsSection({
 
           <div className="divide-y divide-[#e2e2e2]">
             {[...reviews]
-              .sort((a, b) => b.rating - a.rating)
+              .sort((a, b) => b.rating - a.rating || b.likes - a.likes)
               .slice(0, previewCount)
               .map((review) => (
                 <ReviewCard
