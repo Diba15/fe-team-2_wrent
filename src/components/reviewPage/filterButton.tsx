@@ -1,35 +1,68 @@
+"use client";
+
 import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 
 export default function FilterButton() {
-    return (
-        <div className="grid grid-cols-4 gap-2 px-3 pt-4 pb-2">
-          <button
-            type="button"
-            className="flex items-center justify-center bg-[#C9A844] py-2 text-xs leading-none text-white font-bold rounded-xs"
-          >
-            All <br /> Reviews
-          </button>
+  const [activeFilter, setActiveFilter] = useState("all");
 
-          <button
-            type="button"
-            className="flex items-center justify-center bg-[#D4D4D4] py-2 text-xs leading-none rounded-xs"
-          >
-            Photos/ <br /> Videos
-          </button>
+  return (
+    <div className="grid grid-cols-4 gap-2 px-3 pt-4 pb-2">
+      <button
+        type="button"
+        onClick={() => setActiveFilter("all")}
+        className={`flex items-center justify-center py-2 text-xs 
+          leading-none rounded-xs cursor-pointer transition-colors duration-200
+          ${
+            activeFilter === "all"
+              ? "bg-[#C9A844] text-white font-bold"
+              : "bg-[#D4D4D4] hover:bg-[#DFC98F]"
+          }`}
+      >
+        All <br /> Reviews
+      </button>
 
-          <button
-            type="button"
-            className="flex items-center justify-center bg-[#D4D4D4] py-2 text-xs leading-none rounded-xs"
-          >
-            Newest <br /> Reviews
-          </button>
+      <button
+        type="button"
+        onClick={() => setActiveFilter("media")}
+        className={`flex items-center justify-center py-2 text-xs 
+          leading-none rounded-xs cursor-pointer transition-colors duration-200
+          ${
+            activeFilter === "media"
+              ? "bg-[#C9A844] text-white font-bold"
+              : "bg-[#D4D4D4] hover:bg-[#DFC98F]"
+          }`}
+      >
+        Photos/ <br /> Videos
+      </button>
 
-          <button
-            type="button"
-            className="flex items-center justify-center gap-1 bg-[#D4D4D4] py-2 text-xs whitespace-nowrap rounded-xs"
-          >
-            Rating: All <ChevronDown size={14} />
-          </button>
-        </div>
-    );
+      <button
+        type="button"
+        onClick={() => setActiveFilter("newest")}
+        className={`flex items-center justify-center py-2 text-xs 
+          leading-none rounded-xs cursor-pointer transition-colors duration-200
+          ${
+            activeFilter === "newest"
+              ? "bg-[#C9A844] text-white font-bold"
+              : "bg-[#D4D4D4] hover:bg-[#DFC98F]"
+          }`}
+      >
+        Newest <br /> Reviews
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setActiveFilter("rating")}
+        className={`flex items-center justify-center py-2 text-xs 
+          leading-none rounded-xs cursor-pointer transition-colors duration-200
+          ${
+            activeFilter === "rating"
+              ? "bg-[#C9A844] text-white font-bold"
+              : "bg-[#D4D4D4] hover:bg-[#DFC98F]"
+          }`}
+      >
+        Rating: All <ChevronDown size={14} />
+      </button>
+    </div>
+  );
 }

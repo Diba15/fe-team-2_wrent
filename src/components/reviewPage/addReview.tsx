@@ -9,13 +9,19 @@ export default function AddReview() {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
 
+  function handleOpenModal() {
+    setRating(0);
+    setComment("");
+    setIsOpen(true);
+  }
+
   return (
     <>
       {/* Add Review Button */}
       <button
         type="button"
         className="bg-[#C9A844] flex items-center gap-2 p-2 text-xs rounded-sm text-white font-medium"
-        onClick={() => setIsOpen(true)}
+        onClick={handleOpenModal}
       >
         <Plus size={16} className="bg-[#DFC98F] text-white p-1 rounded-full" />
         Add Review
@@ -52,7 +58,11 @@ export default function AddReview() {
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-medium">Your Rating</p>
 
-                <StarRating rating={0} size={24}/>
+                <StarRating
+                  rating={rating}
+                  size={24}
+                  onChangeRating={setRating}
+                />
               </div>
 
               {/* Comment */}
