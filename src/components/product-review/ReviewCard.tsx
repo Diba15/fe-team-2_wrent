@@ -1,13 +1,16 @@
-import React, { useState } from "react";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import { StarRating } from "./StarRating";
-import type { Review } from "./types";
+import type { Review } from "./type";
 
 const TEXT_LIMIT = 160;
 
 function Avatar({ name, url }: { name: string; url?: string }) {
   if (url) {
     return (
-      <img className="h-9 w-9 shrink-0 rounded-full object-cover" src={url} alt={name} />
+      <Image className="h-9 w-9 shrink-0 rounded-full object-cover" src={url} alt={name} />
     );
   }
   return (
@@ -94,9 +97,9 @@ export function ReviewCard({ review, onToggleLike }: ReviewCardProps) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="cursor-pointer py-2 text-[13px] font-semibold text-[#2e6b4a]"
+          className="block ml-auto cursor-pointer py-2 text-[13px] font-semibold text-[#2e6b4a]"
         >
-          {expanded ? "Tampilkan lebih sedikit" : "Baca selengkapnya"}
+          {expanded ? "Show Less" : "Read More"}
         </button>
       )}
     </article>

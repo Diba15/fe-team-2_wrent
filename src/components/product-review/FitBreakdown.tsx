@@ -1,5 +1,4 @@
-import React from "react";
-import type { FitStat } from "./types";
+import type { FitStat } from "./type";
 
 interface ProgressBarProps {
   label: string;
