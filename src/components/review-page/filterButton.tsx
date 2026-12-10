@@ -7,7 +7,7 @@ export default function FilterButton() {
   const [activeFilter, setActiveFilter] = useState("all");
 
   return (
-    <div className="grid grid-cols-4 gap-2 px-3 pt-4 pb-2">
+    <div className="grid grid-cols-4 gap-2 px-3 py-4 border-b-2 border-[#e2e2e2]">
       <button
         type="button"
         onClick={() => setActiveFilter("all")}
