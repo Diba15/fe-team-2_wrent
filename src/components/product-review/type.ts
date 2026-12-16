@@ -15,6 +15,7 @@ export interface ReviewerBody {
 
 export interface Review {
   id: string;
+  productId: string;
   authorName: string;
   avatarUrl?: string;
   rating: number; 

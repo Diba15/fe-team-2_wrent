@@ -19,7 +19,7 @@ export default function ProductDetailPage() {
       {/* TODO 1 (Calvin): Implement Product Preview include image product, name, and rating (wait for kiki clear the component). */}
       <PreviewSection
         imageSrc="/products/contoh-foto-catalog.jpg"
-        productName="Noora Embellished Black Abaya"
+        productName={data?.name ?? ""}
         rating={data?.ratingAvg ?? 0}
         reviewCount={data?.reviewCount ?? 0}
       />

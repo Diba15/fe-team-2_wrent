@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query"
-import { getProductDetail } from "@/api/productApi";
+import { getProductDetail } from "@/api/product/productApi";
 
 export function useProductDetail (productId: number) {
     return useQuery ({

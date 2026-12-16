@@ -43,6 +43,8 @@ export function ReviewsSection({
     router.push(`/products/${id}/reviews`);
   }
 
+  const filteredReviews = reviews.filter((review) => review.productId === id);
+
   return (
     <section
       aria-labelledby="reviews-title"
@@ -52,11 +54,11 @@ export function ReviewsSection({
         id="reviews-title"
         title="Reviews"
         count={reviewCount}
-        actionLabel={reviewCount > previewCount ? "View More >" : undefined}
+        actionLabel="View More >"
         onActionClick={handleViewMore}
       />
 
-      {reviews.length === 0 ? (
+      {filteredReviews.length === 0 ? (
         <p className="text-sm text-[#6b6b6b]">
           Belum ada ulasan untuk produk ini.
         </p>
@@ -67,12 +69,12 @@ export function ReviewsSection({
             <span className="text-sm font-semibold">{ratingAvg.toFixed(1)}</span>
           </div>
 
-          <FitBreakdown stats={buildFitStats(reviews)} />
+          <FitBreakdown stats={buildFitStats(filteredReviews)} />
 
           <hr className="my-4 border-0 border-t border-[#e2e2e2]" />
 
           <div className="divide-y divide-[#e2e2e2]">
-            {[...reviews]
+            {[...filteredReviews]
               .sort((a, b) => b.rating - a.rating || b.likes - a.likes)
               .slice(0, previewCount)
               .map((review) => (

@@ -4,6 +4,7 @@ export const dummyReviews: Review[] = [
   {
     id: "1",
     authorName: "Sarah",
+    productId: "1",
     rating: 5,
     fit: "true_to_size",
     text: "The dress fits perfectly and the material feels luxurious. I wore it to a wedding reception and received so many compliments. The rental process was also very convenient. Definitely renting again!",
@@ -17,6 +18,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "2",
+    productId: "1",
     authorName: "Jessica",
     rating: 4,
     fit: "true_to_size",
@@ -31,6 +33,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "3",
+    productId: "1",
     authorName: "Amanda",
     rating: 5,
     fit: "true_to_size",
@@ -45,6 +48,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "4",
+    productId: "1",
     authorName: "Michelle",
     rating: 3,
     fit: "small",
@@ -59,6 +63,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "5",
+    productId: "1",
     authorName: "Olivia",
     rating: 4,
     fit: "true_to_size",
@@ -73,6 +78,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "6",
+    productId: "1",
     authorName: "Sophia",
     rating: 2,
     fit: "large",
@@ -87,6 +93,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "7",
+    productId: "1",
     authorName: "Isabella",
     rating: 4,
     fit: "true_to_size",
@@ -101,6 +108,7 @@ export const dummyReviews: Review[] = [
   },
   {
     id: "8",
+    productId: "1",
     authorName: "Victoria",
     rating: 5,
     fit: "true_to_size",
