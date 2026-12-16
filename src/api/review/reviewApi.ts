@@ -4,27 +4,16 @@ import type {
     CreateReviewResult,
 } from "@/types/review";
 
-import { mockCreateReview } from "@/mocks/mockReviewApi";
-
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-const USE_MOCK_API =
-    process.env.NEXT_PUBLIC_USE_MOCK_API === "true";
 
 export async function createReview(
     productId: number,
     payload: CreateReviewPayload
 ): Promise<CreateReviewResult> {
     
-    // MOCK API
-    if (USE_MOCK_API) {
-        const result = await mockCreateReview(productId, payload);
-
-        return result.data;
-    }
-
     // REAL API
     const response = await fetch(
-        `${BASE_URL}/api/products/${productId}/reviews`,
+        `${BASE_URL}/products/${productId}/reviews`,
         {
             method: "POST",
             headers: {
@@ -34,11 +23,17 @@ export async function createReview(
         }
     );
 
+    const result: CreateReviewResponse = await response.json();
+
+    // Temporary debugging
+    console.log("Request URL:", response.url);
+    console.log("Request Payload:", payload);
+    console.log("Response Status:", response.status);
+    console.log("Response Body:", result);
+
     if (!response.ok) {
         throw new Error("Failed to create review");
     }
-
-    const result: CreateReviewResponse = await response.json();
 
     return result.data;
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import type { Review } from "@/components/product-review/type";
+import { useParams } from "next/navigation";
 
 interface ReviewNavbarProps {
   reviews: Review[];
@@ -11,12 +12,13 @@ export default function ReviewNavbar({
   reviews,
   totalReviews, 
 } : ReviewNavbarProps) {
+  const { id } = useParams<{ id: string }>();
   const total = totalReviews ?? reviews.length;
 
   return (
     <nav className="relative py-6 shadow-[0_3px_10px_rgba(0,0,0,0.2)]">
       <Link
-        href="/products/1"
+        href={`/products/${id}`}
         className="absolute left-5"
         aria-label="Back to Product Detail Page"
       >

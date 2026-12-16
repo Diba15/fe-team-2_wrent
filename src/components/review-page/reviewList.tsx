@@ -3,8 +3,12 @@
 import { useEffect, useRef } from "react";
 import { ReviewCard } from "@/components/product-review/ReviewCard";
 import { useReviews } from "@/hooks/useReviews";
+import { useParams } from "next/navigation";
 
 export default function ReviewList() {
+  const { id } = useParams<{ id: string }>();
+  const productId = Number(id);
+  
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -16,7 +20,7 @@ export default function ReviewList() {
     isPending,
     isError,
     isFetchNextPageError,
-  } = useReviews();
+  } = useReviews(productId);
 
   const reviews = data?.pages.flatMap((page) => page.reviews) ?? [];
 
@@ -55,7 +59,11 @@ export default function ReviewList() {
   ]);
 
   if (isPending) {
-    return <p className="py-6 text-center text-sm text-gray-500">Loading reviews...</p>;
+    return (
+      <p className="py-6 text-center text-sm text-gray-500">
+        Loading reviews...
+      </p>
+    );
   }
 
   if (isError && !data) {
@@ -66,8 +74,19 @@ export default function ReviewList() {
     );
   }
 
+  if (reviews.length === 0) {
+    return (
+      <p className="py-6 text-center text-sm text-gray-500">
+        No reviews yet. Be the first to write a review!
+      </p>
+    );
+  }
+
   return (
-    <div ref={scrollContainerRef} className="min-h-0 flex-1 py-3 overflow-y-auto">
+    <div
+      ref={scrollContainerRef}
+      className="min-h-0 flex-1 py-3 overflow-y-auto"
+    >
       <section className="divide-y divide-[#e2e2e2] px-5">
         {reviews.map((review) => (
           <ReviewCard key={review.id} review={review} />
