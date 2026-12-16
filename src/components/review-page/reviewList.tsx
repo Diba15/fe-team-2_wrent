@@ -67,7 +67,7 @@ export default function ReviewList() {
   }
 
   return (
-    <div ref={scrollContainerRef} className="py-3 overflow-y-auto">
+    <div ref={scrollContainerRef} className="min-h-0 flex-1 py-3 overflow-y-auto">
       <section className="divide-y divide-[#e2e2e2] px-5">
         {reviews.map((review) => (
           <ReviewCard key={review.id} review={review} />

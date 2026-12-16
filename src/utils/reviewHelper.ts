@@ -5,7 +5,7 @@ export async function getReviews(
     limit: number = 4,
 ) {
     // Simulate API Response Delay
-    await new Promise((resolve) => setTimeout (resolve, 1000));
+    await new Promise((resolve) => setTimeout (resolve, 2000));
 
     const start = (page - 1) * limit;
     const end = start + limit;
