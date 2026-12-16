@@ -1,23 +1,27 @@
+"use client";
+
 import ProductDetailSection from "@/components/product-detail/productDetailSection";
 import { dummyReviews } from "@/data/dummyReviews";
 import { ReviewsSection } from "@/components/product-review/ReviewSection";
 import BottomNavbar from "@/components/product-preview/bottomNavbar";
 import PreviewSection from "@/components/product-preview/previewSection";
+import { useProductDetail } from "@/hooks/useProductDetail";
+import { useParams } from "next/navigation";
 
 export default function ProductDetailPage() {
-  const averageRating =
-  dummyReviews.length === 0
-    ? 0
-    : dummyReviews.reduce((sum, review) => sum + review.rating, 0) /
-      dummyReviews.length;
+  const { id } = useParams<{ id: string }>();
+  const productId = Number(id);
+
+  const { data } = useProductDetail(productId);
+
   return (
     <main className="min-h-screen bg-white pb-28">
       {/* TODO 1 (Calvin): Implement Product Preview include image product, name, and rating (wait for kiki clear the component). */}
       <PreviewSection
-      imageSrc="/products/contoh-foto-catalog.jpg"
-      productName="Noora Embellished Black Abaya"
-      rating={averageRating}
-      reviewCount={dummyReviews.length}
+        imageSrc="/products/contoh-foto-catalog.jpg"
+        productName="Noora Embellished Black Abaya"
+        rating={data?.ratingAvg ?? 0}
+        reviewCount={data?.reviewCount ?? 0}
       />
 
       {/* TODO 2 (Calvin): Implement Fixed Bottom Nav for product price and rent button. */}
@@ -29,10 +33,10 @@ export default function ProductDetailPage() {
       {/* TODO 4 (Kiki): Review Section include stars components, Review categories with percentage, and review card(stars, measure size, height, helpful button, and date post). */}
       <ReviewsSection
         reviews={dummyReviews}
-        totalReviews={dummyReviews.length}
+        ratingAvg={data?.ratingAvg ?? 0}
+        reviewCount={data?.reviewCount ?? 0}
         previewCount={3}
       />
-      
     </main>
   );
 }

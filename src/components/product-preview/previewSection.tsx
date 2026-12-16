@@ -33,7 +33,7 @@ export default function PreviewSection({
         <h1 className="text-xl font-semibold">{productName}</h1>
         <div className="mt-2 flex items-center gap-2">
           <StarRating rating={rating} size={18} />
-          <span className="text-sm">
+          <span className="text-sm font-semibold">
             {rating.toFixed(1)} ({reviewCount})
           </span>
         </div>

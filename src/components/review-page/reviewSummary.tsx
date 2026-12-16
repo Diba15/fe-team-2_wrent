@@ -5,6 +5,7 @@ import type { FitStat, Review } from "@/components/product-review/type";
 
 interface ReviewSummaryProps {
   reviews: Review[];
+  ratingAvg: number;
 }
 
 function buildFitStats(reviews: Review[]): FitStat[] {
@@ -24,12 +25,8 @@ function buildFitStats(reviews: Review[]): FitStat[] {
 
 export default function ReviewSummary({
   reviews,
+  ratingAvg
 }: ReviewSummaryProps) {
-  const average =
-    reviews.length === 0
-      ? 0
-      : reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-
   const fitStats = buildFitStats(reviews);
 
   return (
@@ -38,9 +35,9 @@ export default function ReviewSummary({
       <div className="px-6 pt-4 pb-2 flex justify-between">
         <div className="flex items-center gap-4">
           <p className="text-2xl font-bold">
-            {average.toFixed(1)}
+            {ratingAvg.toFixed(1)}
           </p>
-          <StarRating rating={average} size={20} />
+          <StarRating rating={ratingAvg} size={20} />
         </div>
 
         <AddReview />

@@ -9,7 +9,8 @@ import type { FitStat, Review } from "./type";
 
 interface ReviewsSectionProps {
   reviews: Review[];
-  totalReviews?: number;
+  ratingAvg: number;
+  reviewCount: number;
   previewCount?: number;
   onToggleLike?: (id: string, liked: boolean) => void;
 }
@@ -30,16 +31,11 @@ function buildFitStats(reviews: Review[]): FitStat[] {
 
 export function ReviewsSection({
   reviews,
-  totalReviews,
+  ratingAvg,
+  reviewCount,
   previewCount = 1,
   onToggleLike,
 }: ReviewsSectionProps) {
-  const total = totalReviews ?? reviews.length;
-  const average =
-    reviews.length === 0
-      ? 0
-      : reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
-
   const router = useRouter();
   const { id } = useParams<{ id: string }>();
 
@@ -55,8 +51,8 @@ export function ReviewsSection({
       <SectionHeader
         id="reviews-title"
         title="Reviews"
-        count={total}
-        actionLabel={total > previewCount ? "View More >" : undefined}
+        count={reviewCount}
+        actionLabel={reviewCount > previewCount ? "View More >" : undefined}
         onActionClick={handleViewMore}
       />
 
@@ -67,8 +63,8 @@ export function ReviewsSection({
       ) : (
         <>
           <div className="mb-3 flex items-center gap-2">
-            <StarRating rating={average} size={22} />
-            <span className="text-sm font-semibold">{average.toFixed(1)}</span>
+            <StarRating rating={ratingAvg} size={22} />
+            <span className="text-sm font-semibold">{ratingAvg.toFixed(1)}</span>
           </div>
 
           <FitBreakdown stats={buildFitStats(reviews)} />
