@@ -12,7 +12,7 @@ export default function ProductDetailSection() {
         {/* Designers Title */}
         <div className="flex justify-between text-sm mt-2">
           <h2 className="font-bold">DESIGNERS</h2>
-          <Link href="/collections">VIEW THE COLLECTION</Link>
+          <p>VIEW THE COLLECTION</p>
         </div>
 
         {/* Designers Card */}
