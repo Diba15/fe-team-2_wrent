@@ -8,52 +8,26 @@ interface ProductCardProps {
   index: number;
 }
 
-const PRODUCT_IMAGE_MAP: Record<number, string> = {
-  1: "/products/contoh-foto-catalog.jpg",
-};
+const DEFAULT_PRODUCT_IMAGE = "/products/contoh-foto-catalog.jpg";
 
 function formatRupiah(amount: number): string {
   return new Intl.NumberFormat("id-ID").format(amount);
 }
 
 export default function ProductCard({ product, index }: ProductCardProps) {
-  const imageSrc = PRODUCT_IMAGE_MAP[product.id];
   const lookNumber = String(index + 1).padStart(2, "0");
 
   return (
     <article className="group flex flex-col border-b border-[#e5e5e5] pb-8">
       <Link href={`/products/${product.id}`} className="block">
         <div className="relative aspect-4/5 w-full overflow-hidden bg-[#f2f2f2]">
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={product.name}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col justify-between bg-[#f4f2ee] p-6 text-[#222222] transition-colors duration-300 group-hover:bg-[#ece9e2]">
-              <div className="flex items-center justify-between border-b border-[#d9d5cc] pb-3 text-[11px] tracking-[0.2em] text-[#6b6b6b] uppercase">
-                <span>Look {lookNumber}</span>
-                <span>Studio Preview</span>
-              </div>
-
-              <div className="my-auto py-8 text-center">
-                <p className="text-[11px] tracking-[0.24em] text-[#6b6b6b] uppercase">
-                  n atelier · Silk Edit
-                </p>
-                <p className="mt-3 text-2xl font-light tracking-tight text-[#1a1a1a]">
-                  {product.name}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-[#d9d5cc] pt-3 text-[11px] tracking-[0.16em] text-[#6b6b6b] uppercase">
-                <span>Formal Occasion</span>
-                <span>Ready to Rent</span>
-              </div>
-            </div>
-          )}
+          <Image
+            src={DEFAULT_PRODUCT_IMAGE}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
 
           <span className="absolute top-3 left-3 bg-white/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.18em] text-[#1a1a1a] uppercase">
             Look {lookNumber}

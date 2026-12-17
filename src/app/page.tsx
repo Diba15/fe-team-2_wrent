@@ -3,7 +3,10 @@ import Link from "next/link";
 import { UserRound } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import CollectionSection from "@/components/landing/CollectionSection";
+import { FitBreakdown } from "@/components/product-review/FitBreakdown";
+import type { FitStat, Review } from "@/components/product-review/type";
 import { dummyProducts } from "@/data/dummyProducts";
+import { dummyReviews } from "@/data/dummyReviews";
 
 const RENTAL_STEPS = [
   {
@@ -26,14 +29,25 @@ const RENTAL_STEPS = [
   },
 ];
 
-const FIT_HIGHLIGHTS = [
-  { label: "Small", pct: 12 },
-  { label: "True to Size", pct: 76 },
-  { label: "Large", pct: 12 },
-];
+function buildFitStats(reviews: Review[]): FitStat[] {
+  const count = (fit: Review["fit"]) =>
+    reviews.filter((r) => r.fit === fit).length;
+  return [
+    { key: "small", label: "Small", count: count("small") },
+    {
+      key: "true_to_size",
+      label: "True to Size",
+      count: count("true_to_size"),
+    },
+    { key: "large", label: "Large", count: count("large") },
+  ];
+}
 
 export default function Home() {
   const heroProduct = dummyProducts[0];
+  const heroFitStats = buildFitStats(
+    dummyReviews.filter((r) => r.productId === String(heroProduct.id)),
+  );
 
   return (
     <div className="min-h-screen bg-white text-[#1a1a1a]">
@@ -195,23 +209,8 @@ export default function Home() {
                 </span>
               </div>
 
-              <div className="mt-5 space-y-4">
-                {FIT_HIGHLIGHTS.map((item) => (
-                  <div key={item.label}>
-                    <div className="flex justify-between text-xs">
-                      <span className="font-medium text-[#222222]">
-                        {item.label}
-                      </span>
-                      <span className="text-[#6b6b6b]">{item.pct}%</span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 w-full bg-[#ececec]">
-                      <div
-                        className="h-full bg-[#1a1a1a]"
-                        style={{ width: `${item.pct}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              <div className="mt-5 font-['Montserrat',sans-serif] text-[#1a1a1a]">
+                <FitBreakdown stats={heroFitStats} />
               </div>
             </div>
           </div>
