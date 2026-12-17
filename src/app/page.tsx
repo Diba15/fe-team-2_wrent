@@ -57,7 +57,7 @@ export default function Home() {
         {/* Editorial Hero */}
         <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-8 pb-16 sm:px-8 md:grid-cols-12 md:items-center md:gap-12 md:pt-12 md:pb-24">
           <div className="order-2 md:order-1 md:col-span-6">
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[#6b6b6b] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#C9A844] uppercase">
               Curated Designer Wardrobe
             </p>
             <h1 className="mt-4 text-4xl leading-[1.12] font-light tracking-tight text-[#1a1a1a] sm:text-5xl">
@@ -159,7 +159,7 @@ export default function Home() {
                 key={item.step}
                 className="py-8 md:px-8 md:first:pl-0 md:last:pr-0"
               >
-                <p className="font-mono text-xs tracking-[0.2em] text-[#6b6b6b]">
+                <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#C9A844]">
                   {item.step}
                 </p>
                 <h3 className="mt-4 text-base font-medium tracking-tight text-[#1a1a1a]">
@@ -193,7 +193,7 @@ export default function Home() {
               </p>
               <Link
                 href={`/products/${heroProduct.id}/reviews`}
-                className="mt-6 inline-block border-b border-[#1a1a1a] pb-1 text-xs font-medium tracking-[0.16em] text-[#1a1a1a] uppercase hover:opacity-70"
+                className="mt-6 inline-block border-b-2 border-[#C9A844] pb-1 text-xs font-semibold tracking-[0.16em] text-[#1a1a1a] uppercase transition-colors hover:text-[#C9A844]"
               >
                 Read Renter Reviews
               </Link>

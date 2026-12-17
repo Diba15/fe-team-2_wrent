@@ -56,8 +56,8 @@ export default function CollectionSection({ products }: CollectionSectionProps) 
                 onClick={() => setFilter(tab.key)}
                 className={`cursor-pointer border px-3.5 py-2 text-xs tracking-[0.12em] uppercase transition-colors ${
                   active
-                    ? "border-[#1a1a1a] bg-[#1a1a1a] text-white"
-                    : "border-[#d4d4d4] bg-white text-[#4a4a4a] hover:border-[#1a1a1a] hover:text-[#1a1a1a]"
+                    ? "border-[#C9A844] bg-[#C9A844] font-semibold text-white"
+                    : "border-[#d4d4d4] bg-white text-[#4a4a4a] hover:border-[#C9A844] hover:bg-[#DFC98F]/25 hover:text-[#1a1a1a]"
                 }`}
               >
                 {tab.label}

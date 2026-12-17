@@ -49,7 +49,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
                 </span>
               </div>
             ) : (
-              <span className="text-[11px] tracking-[0.14em] text-[#6b6b6b] uppercase">
+              <span className="text-[11px] font-semibold tracking-[0.14em] text-[#C9A844] uppercase">
                 New Arrival
               </span>
             )}
@@ -69,7 +69,7 @@ export default function ProductCard({ product, index }: ProductCardProps) {
           )}
 
           {product.topReview?.comment && (
-            <blockquote className="mt-3 border-l-2 border-[#1a1a1a] pl-3 text-xs italic text-[#4a4a4a]">
+            <blockquote className="mt-3 border-l-2 border-[#C9A844] pl-3 text-xs italic text-[#4a4a4a]">
               &ldquo;{product.topReview.comment}&rdquo;
             </blockquote>
           )}
