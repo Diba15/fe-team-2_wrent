@@ -4,7 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 // import { getReviews } from "@/utils/reviewHelper";
 import { getReviewsByProductId } from "@/api/review/reviewApi";
 
-const REVIEWS_LIMIT = 10;
+const REVIEWS_LIMIT = 5;
 
 export function useReviews(productId: number) {
     return useInfiniteQuery({
@@ -13,8 +13,15 @@ export function useReviews(productId: number) {
         // queryFn: ({pageParam}) => getReviews(productId, pageParam, 4),
         // initialPageParam: 1,
         // getNextPageParam: (lastPage) => lastPage.nextPage,
-        queryFn: ({ pageParam }) =>
-            getReviewsByProductId(productId, pageParam, REVIEWS_LIMIT),
+        queryFn: async ({ pageParam }) => {
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+
+            return getReviewsByProductId(
+                productId, 
+                pageParam, 
+                REVIEWS_LIMIT
+            );
+        },
         initialPageParam: null as number | null,
         // null stops pagination (hasNextPage becomes false)
         getNextPageParam: (lastPage) =>
