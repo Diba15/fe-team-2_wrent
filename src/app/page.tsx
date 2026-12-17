@@ -66,9 +66,9 @@ export default function Home() {
               Keep the moment.
             </h1>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-[#555555] sm:text-base">
-              Sewa busana desainer terkurasi untuk acara formal, pesta pernikahan,
-              dan momen spesial—lengkap dengan panduan ukuran dan ulasan fit
-              asli dari penyewa sebelumnya.
+              Rent curated designer pieces for formal evenings, weddings, and
+              special occasions—complete with size guides and verified fit
+              reviews from past renters.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -184,12 +184,12 @@ export default function Home() {
                 Fit Transparency
               </p>
               <h2 className="mt-2 text-2xl font-light tracking-tight text-[#1a1a1a] sm:text-3xl">
-                Sewa tanpa ragu soal ukuran.
+                Rent without sizing guesswork.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#555555]">
-                Setiap halaman produk dilengkapi detail kain, tabel size guide,
-                dan ulasan penyewa lengkap dengan tinggi badan serta fit
-                feedback agar kamu bisa memilih siluet yang paling pas.
+                Every product page includes fabric details, a size guide table,
+                and renter reviews with height measurements and fit feedback so
+                you can choose the right silhouette.
               </p>
               <Link
                 href={`/products/${heroProduct.id}/reviews`}
