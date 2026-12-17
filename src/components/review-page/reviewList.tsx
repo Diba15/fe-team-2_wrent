@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { ReviewCard } from "@/components/product-review/ReviewCard";
 import { useReviews } from "@/hooks/useReviews";
 import { useParams } from "next/navigation";
@@ -16,13 +16,26 @@ export default function ReviewList() {
     data,
     fetchNextPage,
     hasNextPage,
+    isFetching,
     isFetchingNextPage,
     isPending,
     isError,
     isFetchNextPageError,
+    refetch,
   } = useReviews(productId);
 
-  const reviews = data?.pages.flatMap((page) => page.reviews) ?? [];
+
+  const reviews = useMemo(() => {
+    const seenIds = new Set<number>();
+
+    return (data?.pages ?? [])
+      .flatMap((page) => page.reviews)
+      .filter((review) => {
+        if (seenIds.has(review.id)) return false;
+        seenIds.add(review.id);
+        return true;
+      });
+  }, [data]);
 
   useEffect(() => {
     const target = loadMoreRef.current;
@@ -35,10 +48,10 @@ export default function ReviewList() {
         if (
           entry.isIntersecting &&
           hasNextPage &&
-          !isFetchingNextPage &&
+          !isFetching &&
           !isFetchNextPageError
         ) {
-          void fetchNextPage();
+          void fetchNextPage({ cancelRefetch: false });
         }
       },
       {
@@ -53,7 +66,8 @@ export default function ReviewList() {
   }, [
     fetchNextPage,
     hasNextPage,
-    isFetchingNextPage,
+    // isFetchingNextPage,
+    isFetching,
     isFetchNextPageError,
     isPending,
   ]);
@@ -68,9 +82,12 @@ export default function ReviewList() {
 
   if (isError && !data) {
     return (
-      <p className="py-6 text-center text-sm text-red-500">
-        Failed to load reviews.
-      </p>
+      <button
+        onClick={() => refetch()}
+        className="block mx-auto py-6 text-center text-sm text-red-500"
+      >
+        Failed to load reviews. Try again.
+      </button>
     );
   }
 
@@ -104,14 +121,18 @@ export default function ReviewList() {
 
       {isFetchNextPageError && (
         <button
-          onClick={() => fetchNextPage()}
+          onClick={() => fetchNextPage({ cancelRefetch: false })}
           className="block mx-auto py-4 text-sm text-red-500"
         >
           Failed to load more. Try again.
         </button>
       )}
 
-      {!hasNextPage && <p></p>}
+      {!hasNextPage && (
+        <p className="py-4 text-center text-sm text-gray-500">
+          You&apos;ve reached the end of the reviews.
+        </p>
+      )}
     </div>
   );
 }
