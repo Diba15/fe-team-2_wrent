@@ -3,6 +3,8 @@ import type {
     CreateReviewResponse,
     CreateReviewResult,
     ProductReview,
+    ProductReviewsPage,
+    ProductReviewsResponse,
     TopReviewsResponse,
 } from "@/types/review";
 
@@ -54,4 +56,32 @@ export async function getTopReviews(
   const result: TopReviewsResponse = await response.json();
 
   return result.data;
+}
+
+export async function getReviewsByProductId(
+  productId: number,
+  cursor: number | null,
+  limit: number,
+): Promise<ProductReviewsPage> {
+  const params = new URLSearchParams({ limit: String(limit) });
+
+ 
+  if (cursor !== null) {
+    params.set("cursor", String(cursor));
+  }
+
+  const response = await fetch(
+    `${BASE_URL}/products/${productId}/reviews?${params}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch reviews");
+  }
+
+  const result: ProductReviewsResponse = await response.json();
+
+  return {
+    reviews: (result.data ?? []).map((review) => ({ ...review, productId })),
+    pagination: result.pagination ?? { nextCursor: null, hasMore: false },
+  };
 }

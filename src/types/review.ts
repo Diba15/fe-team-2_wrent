@@ -32,3 +32,18 @@ export interface TopReviewsResponse {
   message: string;
   data: ProductReview[];
 }
+
+export interface ReviewPagination {
+  nextCursor: number | null;
+  hasMore: boolean;
+}
+
+export interface ProductReviewsResponse {
+  data: Omit<ProductReview, "productId">[];
+  pagination: ReviewPagination;
+}
+
+export interface ProductReviewsPage {
+  reviews: ProductReview[];
+  pagination: ReviewPagination;
+}

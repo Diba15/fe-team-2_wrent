@@ -18,14 +18,14 @@ export default function ReviewsPage() {
     <main className="flex h-dvh flex-col overflow-hidden">
       <div className="shrink-0">
         {/* Review Navbar */}
-        <ReviewNavbar 
-        reviews={dummyReviews} 
+        <ReviewNavbar
         totalReviews={data?.reviewCount}
         />
 
         {/* Review Summary (Rating Avg + Fit Scale) */}
-        <ReviewSummary 
-        reviews={dummyReviews} 
+        <ReviewSummary
+        // Fit Scale masih pake dummy data
+        reviews={dummyReviews}
         ratingAvg={data?.ratingAvg ?? 0}
         />
 

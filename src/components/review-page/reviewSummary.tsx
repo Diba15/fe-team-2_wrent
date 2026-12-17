@@ -4,8 +4,9 @@ import AddReview from "@/components/review-page/addReview";
 import type { FitStat, Review } from "@/components/product-review/type";
 
 interface ReviewSummaryProps {
+  // Fit Scale source: masih pake dummy data
   reviews: Review[];
-  ratingAvg: number;
+  ratingAvg: number | null;
 }
 
 function buildFitStats(reviews: Review[]): FitStat[] {
@@ -28,6 +29,7 @@ export default function ReviewSummary({
   ratingAvg
 }: ReviewSummaryProps) {
   const fitStats = buildFitStats(reviews);
+  const rating = ratingAvg ?? 0;
 
   return (
     <div>
@@ -35,9 +37,11 @@ export default function ReviewSummary({
       <div className="px-6 pt-4 pb-2 flex justify-between">
         <div className="flex items-center gap-4">
           <p className="text-2xl font-bold">
-            {ratingAvg.toFixed(1)}
+            {/* {ratingAvg.toFixed(1)} */}
+            {rating.toFixed(1)}
           </p>
-          <StarRating rating={ratingAvg} size={20} />
+          {/* <StarRating rating={ratingAvg} size={20} /> */}
+          <StarRating rating={rating} size={20} />
         </div>
 
         <AddReview />
