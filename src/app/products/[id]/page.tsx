@@ -7,12 +7,14 @@ import BottomNavbar from "@/components/product-preview/bottomNavbar";
 import PreviewSection from "@/components/product-preview/previewSection";
 import { useProductDetail } from "@/hooks/useProductDetail";
 import { useParams } from "next/navigation";
+import { useTopReviews } from "@/hooks/useTopReviews";
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const productId = Number(id);
 
   const { data } = useProductDetail(productId);
+  const { data: topReviews } = useTopReviews(productId);
 
   return (
     <main className="min-h-screen bg-white pb-28">
@@ -32,7 +34,7 @@ export default function ProductDetailPage() {
 
       {/* TODO 4 (Kiki): Review Section include stars components, Review categories with percentage, and review card(stars, measure size, height, helpful button, and date post). */}
       <ReviewsSection
-        reviews={dummyReviews}
+        reviews={topReviews ?? []}
         ratingAvg={data?.ratingAvg ?? 0}
         reviewCount={data?.reviewCount ?? 0}
         previewCount={3}

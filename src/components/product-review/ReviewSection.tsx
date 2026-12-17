@@ -6,9 +6,12 @@ import { StarRating } from "./StarRating";
 import { FitBreakdown } from "./FitBreakdown";
 import { ReviewCard } from "./ReviewCard";
 import type { FitStat, Review } from "./type";
+import type { ProductReview } from "@/types/review";
+import { dummyReviews } from "@/data/dummyReviews";
+
 
 interface ReviewsSectionProps {
-  reviews: Review[];
+  reviews: ProductReview[];
   ratingAvg: number;
   reviewCount: number;
   previewCount?: number;
@@ -16,6 +19,7 @@ interface ReviewsSectionProps {
 }
 
 function buildFitStats(reviews: Review[]): FitStat[] {
+
   const count = (fit: Review["fit"]) =>
     reviews.filter((r) => r.fit === fit).length;
   return [
@@ -43,7 +47,10 @@ export function ReviewsSection({
     router.push(`/products/${id}/reviews`);
   }
 
-  const filteredReviews = reviews.filter((review) => review.productId === id);
+  const filteredReviews = reviews.filter((review) => review.productId === Number(id));
+  const filteredDummyReviews = dummyReviews.filter(
+    (review) => Number(review.productId) === Number(id),
+  );
 
   return (
     <section
@@ -69,21 +76,14 @@ export function ReviewsSection({
             <span className="text-sm font-semibold">{ratingAvg.toFixed(1)}</span>
           </div>
 
-          <FitBreakdown stats={buildFitStats(filteredReviews)} />
+          <FitBreakdown stats={buildFitStats(filteredDummyReviews)} />
 
           <hr className="my-4 border-0 border-t border-[#e2e2e2]" />
 
           <div className="divide-y divide-[#e2e2e2]">
-            {[...filteredReviews]
-              .sort((a, b) => b.rating - a.rating || b.likes - a.likes)
-              .slice(0, previewCount)
-              .map((review) => (
-                <ReviewCard
-                  key={review.id}
-                  review={review}
-                  onToggleLike={onToggleLike}
-                />
-              ))}
+            {reviews.slice(0, previewCount).map((review) => (
+              <ReviewCard key={review.id} review={review} onToggleLike={onToggleLike} />
+            ))}
           </div>
         </>
       )}
