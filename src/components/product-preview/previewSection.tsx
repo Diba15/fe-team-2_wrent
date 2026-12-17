@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { StarRating } from "@/components/product-review/StarRating";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 
 interface PreviewSectionProps {
   imageSrc: string;
@@ -16,9 +18,19 @@ export default function PreviewSection({
 }: PreviewSectionProps) {
   return (
     <section className="text-[#222222]">
-      <div 
+      <div className="flex h-16 w-full items-center px-5">
+        <Link
+        href={`/`}
+        aria-label="Back to Home Page"
+      >
+        <ChevronLeft size={24} />
+      </Link>
+      </div>
+
+      <div
         className="relative aspect-[4/5] w-full overflow-hidden bg-[#f2f2f2]"
-        style={{ aspectRatio: "4 / 5" }}>
+        style={{ aspectRatio: "4 / 5" }}
+      >
         <Image
           src={imageSrc}
           alt={productName}
