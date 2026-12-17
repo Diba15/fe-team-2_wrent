@@ -5,7 +5,7 @@ export default function SizeGuideCard() {
     <div className="text-sm mt-4">
       <div className="flex justify-between">
         <h3 className="font-bold">SIZE GUIDE</h3>
-        <Link href="/size-guide" className="text-xs font-semibold">VIEW SIZE GUIDE</Link>
+        <p className="text-xs font-semibold">VIEW SIZE GUIDE</p>
       </div>
 
       <table className="w-full table-fixed border-collapse border border-[#999999] text-center mt-1">
