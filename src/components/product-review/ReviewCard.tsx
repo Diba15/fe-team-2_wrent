@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { StarRating } from "./StarRating";
 import type { Review } from "./type";
+import type { ProductReview } from "@/types/review";
+import { dummyReviews } from "@/data/dummyReviews";
 
 const TEXT_LIMIT = 160;
 
@@ -43,53 +45,78 @@ function ThumbIcon({ filled }: { filled: boolean }) {
 }
 
 interface ReviewCardProps {
-  review: Review;
+  review: Review | ProductReview;
   onToggleLike?: (id: string, liked: boolean) => void;
 }
 
 export function ReviewCard({ review, onToggleLike }: ReviewCardProps) {
-  const [liked, setLiked] = useState(review.likedByMe ?? false);
+  const isDummyReview = "authorName" in review;
+
+  const fallbackReview = dummyReviews.find(
+    (item) => Number(item.productId) === Number(review.productId),
+  );
+  const reviewerInfo = isDummyReview ? review : fallbackReview;
+  const authorName = reviewerInfo?.authorName ?? "Anonymous";
+  const avatarUrl = reviewerInfo?.avatarUrl;
+  const body = reviewerInfo?.body;
+  const reviewText = isDummyReview ? review.text : (review.comment ?? "");
+  const initialLikes = reviewerInfo?.likes ?? 0;
+  const initiallyLiked = reviewerInfo?.likedByMe ?? false;
+
+  const [liked, setLiked] = useState(
+    isDummyReview ? (review.likedByMe ?? false) : false,
+  );
   const [expanded, setExpanded] = useState(false);
 
   const likeCount =
-    review.likes +
-    (liked && !review.likedByMe ? 1 : 0) -
-    (!liked && review.likedByMe ? 1 : 0);
-  const isLong = review.text.length > TEXT_LIMIT;
-  const shownText =
-    expanded || !isLong ? review.text : `${review.text.slice(0, TEXT_LIMIT).trimEnd()}…`;
+    initialLikes +
+    (liked && !initiallyLiked ? 1 : 0) -
+    (!liked && initiallyLiked ? 1 : 0);
+  const isLong = reviewText.length > TEXT_LIMIT;
 
-  const { heightCm, weightKg, measurementsCm } = review.body;
+  const shownText =
+    expanded || !isLong
+      ? reviewText
+      : `${reviewText.slice(0, TEXT_LIMIT).trimEnd()}…`;
 
   const handleLike = () => {
     const next = !liked;
     setLiked(next);
-    onToggleLike?.(review.id, next);
+
+    if (isDummyReview) {
+      onToggleLike?.(String(review.id), next);
+    }
   };
 
   return (
     <article className="py-4 first:pt-0 last:pb-0">
       <header className="flex items-start gap-3">
-        <Avatar name={review.authorName} url={review.avatarUrl} />
+        <Avatar name={authorName} url={avatarUrl} />
         <div className="flex-1">
           <StarRating rating={review.rating} size={16} />
-          <p className="mt-1 text-[11px] tracking-wide text-[#6b6b6b]">
-            {heightCm} CM · {weightKg} KG
-            {measurementsCm && ` · ${measurementsCm.join(" / ")} CM`}
-          </p>
+          {body && (
+            <p className="mt-1 text-[11px] tracking-wide text-[#6b6b6b]">
+              {body.heightCm} CM · {body.weightKg} KG
+              {body.measurementsCm &&
+                 `· ${body.measurementsCm.join(" / ")} CM`}
+            </p>
+          )}
         </div>
-        <button
-          type="button"
-          aria-pressed={liked}
-          aria-label={liked ? "Batal suka ulasan ini" : "Suka ulasan ini"}
-          onClick={handleLike}
-          className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1 text-[13px] ${
-            liked ? "text-[#2e6b4a]" : "text-[#1a1a1a]"
-          }`}
-        >
-          <ThumbIcon filled={liked} />
-          <span>({likeCount})</span>
-        </button>
+        {/* LIKE BUTTON */}
+        {reviewerInfo && (
+          <button
+            type="button"
+            aria-pressed={liked}
+            aria-label={liked ? "Batal suka ulasan ini" : "Suka ulasan ini"}
+            onClick={handleLike}
+            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1 text-[13px] ${
+              liked ? "text-[#2e6b4a]" : "text-[#1a1a1a]"
+            }`}
+          >
+            <ThumbIcon filled={liked} />
+            <span>({likeCount})</span>
+          </button>
+        )}
       </header>
 
       <p className="mt-3 text-sm leading-normal">{shownText}</p>

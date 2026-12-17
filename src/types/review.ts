@@ -26,3 +26,9 @@ export interface CreateReviewResponse {
     message: string;
     data: CreateReviewResult;
 }
+
+export interface TopReviewsResponse {
+  success: boolean;
+  message: string;
+  data: ProductReview[];
+}
