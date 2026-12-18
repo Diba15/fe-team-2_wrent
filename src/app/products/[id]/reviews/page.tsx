@@ -12,28 +12,35 @@ export default function ReviewsPage() {
   const { id } = useParams<{ id: string }>();
   const productId = Number(id);
 
-  const { data } = useProductDetail(productId);
+  const {
+    data,
+    isPending: isSummaryPending,
+    isError: isSummaryError,
+  } = useProductDetail(productId);
 
   return (
     <main className="flex h-dvh flex-col overflow-hidden">
       <div className="shrink-0">
-        {/* Review Navbar */}
+        {/* REVIEW NAVBAR */}
         <ReviewNavbar
-        totalReviews={data?.reviewCount}
+          totalReviews={data?.reviewCount}
+          isLoading={isSummaryPending}
+          isError={isSummaryError && !data}
         />
 
-        {/* Review Summary (Rating Avg + Fit Scale) */}
+        {/* REVIEW SUMMARY */}
         <ReviewSummary
-        // Fit Scale masih pake dummy data
-        reviews={dummyReviews}
-        ratingAvg={data?.ratingAvg ?? 0}
+          reviews={dummyReviews}
+          ratingAvg={data?.ratingAvg ?? 0}
+          isLoading={isSummaryPending}
+          isError={isSummaryError && !data}
         />
 
-        {/* Filter Button */}
+        {/* FILTER BUTTON */}
         <FilterButton />
       </div>
 
-      {/* Comment List */}
+      {/* COMMENT LIST */}
       <ReviewList />
     </main>
   );

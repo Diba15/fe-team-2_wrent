@@ -2,11 +2,17 @@ import { StarRating } from "@/components/product-review/StarRating";
 import { FitBreakdown } from "@/components/product-review/FitBreakdown";
 import AddReview from "@/components/review-page/addReview";
 import type { FitStat, Review } from "@/components/product-review/type";
+import Skeleton from "../skeleton/skeleton";
+import StarRatingSkeleton from "../skeleton/starRatingSkeleton";
 
 interface ReviewSummaryProps {
-  // Fit Scale source: masih pake dummy data
+  // FIT SCALE SOURCE
   reviews: Review[];
   ratingAvg: number | null;
+
+  // LOADING AND ERROR STATES
+  isLoading: boolean;
+  isError: boolean;
 }
 
 function buildFitStats(reviews: Review[]): FitStat[] {
@@ -26,28 +32,42 @@ function buildFitStats(reviews: Review[]): FitStat[] {
 
 export default function ReviewSummary({
   reviews,
-  ratingAvg
+  ratingAvg,
+  isLoading,
+  isError,
 }: ReviewSummaryProps) {
   const fitStats = buildFitStats(reviews);
   const rating = ratingAvg ?? 0;
 
   return (
     <div>
-      {/* Avg Review */}
-      <div className="px-6 pt-4 pb-2 flex justify-between">
-        <div className="flex items-center gap-4">
-          <p className="text-2xl font-bold">
-            {/* {ratingAvg.toFixed(1)} */}
-            {rating.toFixed(1)}
-          </p>
-          {/* <StarRating rating={ratingAvg} size={20} /> */}
-          <StarRating rating={rating} size={20} />
+      {/* AVERAGE REVIEW */}
+      <div className="flex justify-between px-6 pt-4 pb-2">
+        <div className="flex min-h-8 items-center gap-4">
+          {isLoading ? (
+            <>
+              <Skeleton className="h-6 w-9" />
+              <StarRatingSkeleton size={20} />
+            </>
+          ) : isError ? (
+            <p className="text-sm text-[#6b6b6b]">
+              Failed to load rating.
+            </p>
+          ) : (
+            <>
+              <p className="text-2xl leading-8 font-bold">
+                {rating.toFixed(1)}
+              </p>
+
+              <StarRating rating={rating} size={20} />
+            </>
+          )}
         </div>
 
         <AddReview />
       </div>
 
-      {/* Fit Scale */}
+      {/* FIT SCALE */}
       <h2 className="px-6 py-1 font-semibold">Fit Scale</h2>
 
       <div
@@ -64,9 +84,7 @@ export default function ReviewSummary({
             [&>div>div>span:last-child]:text-left
           "
       >
-        <FitBreakdown
-          stats={fitStats}
-        />
+        <FitBreakdown stats={fitStats} />
       </div>
     </div>
   );

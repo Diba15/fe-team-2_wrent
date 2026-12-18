@@ -5,6 +5,7 @@ interface BottomNavbarProps {
 export default function BottomNavbar({ priceText }: BottomNavbarProps) {
   return (
     <nav
+      suppressHydrationWarning
       aria-label="Rental options"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e5e5e5] bg-white px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] shadow-[0_-2px_8px_rgba(0,0,0,0.08)]"
     >

@@ -1,14 +1,21 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { useParams } from "next/navigation";
+import Skeleton from "../skeleton/skeleton";
 
 interface ReviewNavbarProps {
   totalReviews?: number;
+
+  // LOADING AND ERROR STATES
+  isLoading: boolean;
+  isError: boolean;
 }
 
 export default function ReviewNavbar({
   totalReviews,
-} : ReviewNavbarProps) {
+  isLoading,
+  isError,
+}: ReviewNavbarProps) {
   const { id } = useParams<{ id: string }>();
 
   return (
@@ -21,8 +28,18 @@ export default function ReviewNavbar({
         <ChevronLeft size={24} />
       </Link>
 
-      <h1 className="text-center font-bold">
-        REVIEWS{totalReviews !== undefined && ` (${totalReviews})`}
+      <h1 className="flex min-h-6 items-center justify-center gap-1 text-center font-bold">
+        REVIEWS
+
+        {isLoading ? (
+          <Skeleton className="h-4 w-8 shrink-0" />
+        ) : isError ? (
+          <span>(—)</span>
+        ) : (
+          totalReviews !== undefined && (
+            <span>({totalReviews})</span>
+          )
+        )}
       </h1>
     </nav>
   );
