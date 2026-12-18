@@ -1,7 +1,6 @@
 "use client";
 
 import ProductDetailSection from "@/components/product-detail/productDetailSection";
-import { dummyReviews } from "@/data/dummyReviews";
 import { ReviewsSection } from "@/components/product-review/ReviewSection";
 import BottomNavbar from "@/components/product-preview/bottomNavbar";
 import PreviewSection from "@/components/product-preview/previewSection";
@@ -13,8 +12,17 @@ export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const productId = Number(id);
 
-  const { data } = useProductDetail(productId);
-  const { data: topReviews } = useTopReviews(productId);
+  const {
+    data,
+    isPending: isProductPending,
+    isError: isProductError,
+  } = useProductDetail(productId);
+
+  const {
+    data: topReviews,
+    isPending: isTopReviewsPending,
+    isError: isTopReviewsError,
+  } = useTopReviews(productId);
 
   return (
     <main className="min-h-screen bg-white pb-28">
@@ -24,6 +32,8 @@ export default function ProductDetailPage() {
         productName={data?.name ?? ""}
         rating={data?.ratingAvg ?? 0}
         reviewCount={data?.reviewCount ?? 0}
+        isLoading={isProductPending}
+        isError={isProductError && !data}
       />
 
       {/* TODO 2 (Calvin): Implement Fixed Bottom Nav for product price and rent button. */}
@@ -38,6 +48,10 @@ export default function ProductDetailPage() {
         ratingAvg={data?.ratingAvg ?? 0}
         reviewCount={data?.reviewCount ?? 0}
         previewCount={3}
+        isSummaryLoading={isProductPending}
+        isReviewsLoading={isTopReviewsPending}
+        isSummaryError={isProductError && !data}
+        isReviewsError={isTopReviewsError && !topReviews}
       />
     </main>
   );

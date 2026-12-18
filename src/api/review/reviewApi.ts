@@ -29,12 +29,6 @@ export async function createReview(
 
     const result: CreateReviewResponse = await response.json();
 
-    // Temporary debugging
-    console.log("Request URL:", response.url);
-    console.log("Request Payload:", payload);
-    console.log("Response Status:", response.status);
-    console.log("Response Body:", result);
-
     if (!response.ok) {
         throw new Error("Failed to create review");
     }

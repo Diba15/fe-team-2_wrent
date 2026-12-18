@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { ReviewCard } from "@/components/product-review/ReviewCard";
 import { useReviews } from "@/hooks/useReviews";
 import { useParams } from "next/navigation";
+import ReviewCardSkeleton from "../skeleton/reviewCardSkeleton";
 
 export default function ReviewList() {
   const { id } = useParams<{ id: string }>();
@@ -73,12 +74,20 @@ export default function ReviewList() {
   ]);
 
   if (isPending) {
-    return (
-      <p className="py-6 text-center text-sm text-gray-500">
-        Loading reviews...
-      </p>
-    );
-  }
+  return (
+    <div className="min-h-0 flex-1 py-3 overflow-y-auto">
+      <section
+        className="divide-y divide-[#e2e2e2] px-5"
+        aria-busy="true"
+        aria-label="Loading reviews"
+      >
+        {Array.from({ length: 5 }, (_, index) => (
+          <ReviewCardSkeleton key={index} />
+        ))}
+      </section>
+    </div>
+  );
+}
 
   if (isError && !data) {
     return (
